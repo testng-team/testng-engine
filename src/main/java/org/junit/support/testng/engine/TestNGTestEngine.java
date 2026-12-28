@@ -201,12 +201,9 @@ public class TestNGTestEngine implements TestEngine {
 	}
 
 	private static TestNG configureTestNgViaCliOptions(TestNGCliConfig cliConfig) {
-		try {
-			return TestNGCliConfigurer_7_13.configure(cliConfig);
-		}
-		catch (Exception e) {
-			return TestNGCliConfigurer_6_14.configure(cliConfig);
-		}
+		return TestNGCliConfigurer_7_13.isSupported() //
+				? TestNGCliConfigurer_7_13.configure(cliConfig) //
+				: TestNGCliConfigurer_6_14.configure(cliConfig);
 	}
 
 	@SuppressWarnings("SameParameterValue")
